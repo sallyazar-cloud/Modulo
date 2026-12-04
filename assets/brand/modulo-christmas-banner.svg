@@ -37,8 +37,8 @@
   <rect width="1400" height="330" fill="url(#stars)"/>
   <circle cx="700" cy="127" r="103" fill="#f3d982" opacity=".08"/>
   <circle cx="700" cy="127" r="84" fill="#f3d982" opacity=".08"/>
-  <path d="M0 282q180-45 365 6t366-3 355 0 314-8v103H0z" fill="#dcebe3"/>
-  <path d="M0 318q205-41 408 2t400-4 348-2 244 6v60H0z" fill="url(#snow)"/>
+  <path d="M0 312q180-45 365 6t366-3 355 0 314-8v73H0z" fill="#dcebe3"/>
+  <path d="M0 348q205-41 408 2t400-4 348-2 244 6v30H0z" fill="url(#snow)"/>
   <use href="#tree" transform="translate(145 216) scale(1.05)"/>
   <use href="#tree" transform="translate(1255 216) scale(1.05)"/>
   <use href="#tree" transform="translate(292 280) scale(.63)"/>
