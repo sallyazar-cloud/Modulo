@@ -5,6 +5,11 @@
     periods: [
       {
         pathway: "Begin with identity and listening: read a profile, infer a speaker's point of view, and build toward an intercultural welcome project.",
+        implementationExamples: [
+          { title: "First encounters in stories and art", task: "Choose a short, teacher-selected scene or artwork. Identify what each person knows at first, then explain how the encounter changes a character's view or decision." },
+          { title: "Pairs and partnerships", task: "Compare two contrasting fictional partnerships, such as Romeo and Juliet and Sherlock Holmes and Dr Watson. Explain whether difference, rivalry, or shared purpose shapes each relationship." },
+          { title: "Belonging and representation", task: "Study how an artist represents someone at the edge of a group. Distinguish the person's own perspective from the group's first impression." }
+        ],
         vocabulary: [
           {
             ...choice("Which word best describes the viewpoint someone brings to an experience?", ["perspective", "schedule", "permission"], "perspective"),
@@ -92,6 +97,11 @@
       },
       {
         pathway: "Build from personal strengths to changing work: interpret interviews, notice how skills transfer, and produce a realistic career interview and pathway card.",
+        implementationExamples: [
+          { title: "Workplaces and work models", task: "Compare a source about Henry Ford's production system with a source about flexible technology work in Silicon Valley. Identify one change in organization and one question about workers' experience." },
+          { title: "Gender, opportunity, and role models", task: "Use brief, reliable profiles of Amelia Earhart or Oprah Winfrey to identify a barrier, a response, and what the evidence can and cannot tell us about wider change." },
+          { title: "Teen work across generations", task: "Compare a historical account of teenage summer jobs with a current account. Consider changing sectors, access, and why the comparison needs context." }
+        ],
         vocabulary: [
           { ...choice("Which phrase means skills that can be used in different jobs?", ["transferable skills", "fixed schedule", "job title"], "transferable skills"), spellingWord: "opportunity", spellings: ["oppertunity", "opportunity", "oportunity"], spellingAnswer: "opportunity" },
           { ...choice("A person learns a new method because a workplace changes. Which verb fits?", ["adapt", "retire", "repeat"], "adapt"), spellingWord: "apprenticeship", spellings: ["apprentiship", "apprenticeship", "aprenticeship"], spellingAnswer: "apprenticeship" },
@@ -125,6 +135,11 @@
       },
       {
         pathway: "Move from profile interviews to journeys: sequence events, compare perspectives, and create a carefully sourced migration or travel narrative.",
+        implementationExamples: [
+          { title: "Migration within the United States", task: "Map one documented internal journey and connect the person's reasons for moving with what changed in the destination community." },
+          { title: "Expectations and lived experience", task: "Compare two first-person or carefully attributed accounts connected to Australia, Canada, or the United States. Separate hopes about a destination from reported experience." },
+          { title: "Tourism and Caribbean communities", task: "Compare a visitor-facing description with a local or environmental perspective. Propose a way to reduce one impact without treating the region as one uniform place." }
+        ],
         vocabulary: [
           { ...choice("Which word means to settle in a new place?", ["resettle", "rehearse", "restore"], "resettle"), spellingWord: "community", spellings: ["community", "comunity", "communitie"], spellingAnswer: "community" },
           { ...choice("Which phrase means the feeling of being connected to a place or group?", ["sense of belonging", "travel schedule", "public announcement"], "sense of belonging"), spellingWord: "departure", spellings: ["departchure", "departure", "departeur"], spellingAnswer: "departure" },
@@ -158,6 +173,11 @@
       },
       {
         pathway: "Use journey accounts as evidence for media study: identify framing, compare sources, and create a fact-check feature that explains how language shapes interpretation.",
+        implementationExamples: [
+          { title: "Multilingual communities", task: "Explore how a reliable source describes te reo Māori revitalization in Aotearoa New Zealand. Identify what a language policy aims to support and whose perspectives are represented." },
+          { title: "Accent and social identity", task: "Compare how two media extracts portray different accents. Notice whether the accent is linked to place, age, or status, and question any stereotype the portrayal invites." },
+          { title: "Language that persuades", task: "Compare a headline, campaign message, or film promotion with its source evidence. Mark persuasive choices and distinguish a creator's claim from a verified fact." }
+        ],
         vocabulary: [
           { ...choice("Which word means the angle or perspective used to present a story?", ["framing", "footnote", "forecast"], "framing"), spellingWord: "headline", spellings: ["headlin", "headline", "headleine"], spellingAnswer: "headline" },
           { ...choice("Which verb means to confirm information using another source?", ["corroborate", "decorate", "interrupt"], "corroborate"), spellingWord: "source", spellings: ["source", "sourse", "soruce"], spellingAnswer: "source" },
@@ -191,6 +211,11 @@
       },
       {
         pathway: "Turn source evaluation into civic action: investigate a local issue, infer likely effects, and build a campaign proposal with evidence and a measurable next step.",
+        implementationExamples: [
+          { title: "Advocacy for rights", task: "Compare two short, reliable profiles of advocates from different periods, such as Harriet Tubman, Emmeline Pankhurst, Malala Yousafzai, or Ruth Bader Ginsburg. Identify the specific right or change each source documents." },
+          { title: "Art as engagement", task: "Examine an artwork or song selected by the teacher. Explain how its choices may invite empathy or challenge a stereotype, while separating interpretation from the artist's verified intent." },
+          { title: "Service and the public good", task: "Compare a youth community-service project with a philanthropic initiative. Ask who decides the priorities, who benefits, and what evidence would show an impact." }
+        ],
         vocabulary: [
           { ...choice("Which verb means to speak or act in support of a cause?", ["advocate", "estimate", "observe"], "advocate"), spellingWord: "volunteer", spellings: ["volunteer", "volonteer", "volunter"], spellingAnswer: "volunteer" },
           { ...choice("Which word means a request signed or supported by a group?", ["petition", "prediction", "permission"], "petition"), spellingWord: "campaign", spellings: ["campaign", "campain", "campeign"], spellingAnswer: "campaign" },
@@ -224,6 +249,11 @@
       },
       {
         pathway: "Synthesize the year through a United States regional feature: connect place, history, community voices, and media evidence without reducing a region to a stereotype.",
+        implementationExamples: [
+          { title: "The United States in and after the Second World War", task: "Use reliable sources to examine changing roles and opportunities after the war, including the GI Bill. Compare who could access those opportunities and what evidence is still needed." },
+          { title: "Chicago and the Great Migration", task: "Use a map and community or museum sources to explore how migration shaped Chicago's neighborhoods and cultural life. Avoid treating one neighborhood as representative of the whole city." },
+          { title: "American soft power and the American Dream", task: "Compare a media example that promotes an image of the United States with a critical response. Identify what the image makes visible and whose experience it leaves out." }
+        ],
         vocabulary: [
           { ...choice("Which word describes a characteristic of a particular area?", ["regional", "temporary", "individual"], "regional"), spellingWord: "landscape", spellings: ["landscape", "landscap", "landskape"], spellingAnswer: "landscape" },
           { ...choice("Which word means a group with shared connections, experience, or place?", ["community", "headline", "forecast"], "community"), spellingWord: "heritage", spellings: ["heritage", "heritige", "heratige"], spellingAnswer: "heritage" },

@@ -16,10 +16,13 @@ The Grade 9 activities provide a differentiated Easy, Medium, and Hard progressi
 
 The programme specifies end-of-year CEFR targets of A2 for LVB and B1 for LVA. This pathway is an adapted learning resource, not a prescribed national period-by-period sequence; teachers can adjust its order, texts, timings, and projects to their class. Listening uses browser speech synthesis when available, with an accessible transcript fallback. Spoken-task completion is a learner self-reflection, not an automated assessment of speech.
 
+Each period now includes an Easy, Medium, or Hard case-study prompt adapted from the Eduscol implementation examples. The examples include encounters in fiction and art; work organization, gender roles, and teen work; internal migration, destination narratives, and Caribbean tourism; multilingualism and accent; rights advocacy, art, and community service; and Chicago, post-war opportunities, and US media influence. These are optional entry points for the activities, not required works or a fixed sequence. The activity panel links directly to the source PDF.
+
 Programme references:
 
 - [Ministry of Education, English programme for collège, Annexe 3 (PDF)](https://www.education.gouv.fr/sites/default/files/annexe-3-programme-d-anglais-pour-les-classes-de-coll-ge-440358.pdf) — Grade 9 targets and competencies (pp. 25–29), cultural axes (pp. 25–27).
 - [Académie de Versailles, Exemples de mise en œuvre en anglais au collège (PDF)](https://anglais.ac-versailles.fr/IMG/pdf/exemples_mise_en_oeuvre_anglais_college.pdf) — implementation examples.
+- [Eduscol, Exemples pour la mise en œuvre des programmes de collège — anglais (PDF)](https://eduscol.education.gouv.fr/sites/default/files/document/exemplesmiseenoeuvreanglaiscollegepdf-111873.pdf) — adaptable third-year examples (PDF pp. 14–18).
 - [Académie de Versailles, Annexe 3 (PDF)](https://anglais.ac-versailles.fr/IMG/pdf/ensel621_annexe3.pdf) — supplementary copy of the programme annex.
 
 The home page introduces Modulo and points to the Grade 6 resource library, where the alphabet, colors, school supplies, and classroom commands are grouped under Vocabulary, and the basket-of-fruits story is under Reading. These featured standalone worksheets are linked from Grade 6 only; the grade-specific activity menus remain available for every class. Grade 6 Grammar teaches have/has in Period 1 (people and characters), with a link to the full timed grammar practice.

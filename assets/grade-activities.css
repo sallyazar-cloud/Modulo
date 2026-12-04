@@ -74,6 +74,10 @@ h1 span { color: var(--purple); }
 .lesson-brief > p { margin-bottom: 10px; }
 .lesson-brief .curriculum-benchmark { color: var(--muted); font-size: .92rem; font-weight: 700; }
 .period-pathway { margin: 0 0 10px; padding: 9px 11px; border-left: 3px solid var(--teal); border-radius: 8px; background: #f2fbf8; }
+.implementation-example { margin: 0 0 12px; padding: 11px 13px; border: 1px solid #e6d9f1; border-radius: 11px; background: #fff; }
+.implementation-example h4 { margin: 0 0 5px; color: var(--purple-dark); font-size: .96rem; }
+.implementation-example p { margin: 0 0 6px; }
+.implementation-example a { color: var(--teal); font-weight: 800; }
 .lesson-brief dl { display: grid; gap: 8px; margin: 0; }
 .lesson-brief dt { color: var(--purple-dark); font-weight: 800; }
 .lesson-brief dd { margin: 1px 0 0; color: var(--muted); }

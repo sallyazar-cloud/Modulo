@@ -530,6 +530,20 @@
         pathway.className = "period-pathway";
         pathway.textContent = `Year pathway: ${grade9Unit.pathway}`;
         brief.append(pathway);
+        const example = grade9Unit.implementationExamples[level.index];
+        const exampleSection = document.createElement("section");
+        exampleSection.className = "implementation-example";
+        const exampleHeading = document.createElement("h4");
+        exampleHeading.textContent = `${level.label} case study · ${example.title}`;
+        const exampleTask = document.createElement("p");
+        exampleTask.textContent = example.task;
+        const exampleSource = document.createElement("a");
+        exampleSource.href = "https://eduscol.education.gouv.fr/sites/default/files/document/exemplesmiseenoeuvreanglaiscollegepdf-111873.pdf";
+        exampleSource.target = "_blank";
+        exampleSource.rel = "noopener noreferrer";
+        exampleSource.textContent = "Eduscol implementation examples (PDF, pp. 14–18)";
+        exampleSection.append(exampleHeading, exampleTask, exampleSource);
+        brief.append(exampleSection);
       }
       if (gradeCurriculum.levelDescription) {
         const benchmark = document.createElement("p");
