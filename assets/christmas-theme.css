@@ -68,7 +68,21 @@ body {
 }
 
 .brand {
+  position: relative;
   color: var(--purple-dark) !important;
+}
+
+.brand::before {
+  position: absolute;
+  z-index: 1;
+  top: -10px;
+  left: 9px;
+  width: 42px;
+  height: 32px;
+  background: url("brand/modulo-santa-hat.svg") center / contain no-repeat;
+  content: "";
+  pointer-events: none;
+  transform: rotate(-12deg);
 }
 
 .brand-photo {

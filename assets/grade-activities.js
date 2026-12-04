@@ -386,6 +386,7 @@
   }
 
   function updateGrade() {
+    document.body.classList.toggle("grade-nine", currentGrade === "Grade 9");
     gradeTitle.textContent = grades[currentGrade].label;
     gradeSixResources.hidden = currentGrade !== "Grade 6";
     subjectSummary.textContent = curriculum[currentGrade]
@@ -521,7 +522,7 @@
 
     if (period) {
       const brief = document.createElement("section");
-      brief.className = "lesson-brief";
+      brief.className = currentGrade === "Grade 9" ? "lesson-brief grade-nine-brief" : "lesson-brief";
       const heading = document.createElement("h3");
       heading.textContent = `${gradeCurriculum.sourceClass} curriculum · ${period.title}`;
       const focus = document.createElement("p");
@@ -565,7 +566,9 @@
           term.textContent = label;
           const description = document.createElement("dd");
           description.textContent = value;
-          details.append(term, description);
+          const item = document.createElement("div");
+          item.append(term, description);
+          details.append(item);
         });
         brief.append(details);
       } else {

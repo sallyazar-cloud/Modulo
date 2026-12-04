@@ -1,5 +1,5 @@
 (function () {
-  const pieces = ["🎉", "⭐", "🎃", "🍬", "✨", "🌟", "🍭"];
+  const pieces = ["🎉", "⭐", "❄️", "🎄", "✨", "🌟", "🎁"];
 
   // A short burst of falling emoji when a learner gets everything right.
   window.celebrate = function () {

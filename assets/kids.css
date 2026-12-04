@@ -11,28 +11,6 @@ body {
   font-size: 1.0625rem;
 }
 
-/* ---------- seasonal banner motion ---------- */
-
-.seasonal-logo-mark {
-  animation: logo-bob 4.5s ease-in-out infinite;
-  transform-origin: 50% 80%;
-}
-
-.seasonal-banner:hover .seasonal-logo-mark {
-  animation: logo-wiggle 600ms ease-in-out;
-}
-
-@keyframes logo-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-}
-
-@keyframes logo-wiggle {
-  0%, 100% { transform: rotate(0); }
-  25% { transform: rotate(-3deg) scale(1.03); }
-  75% { transform: rotate(3deg) scale(1.03); }
-}
-
 /* ---------- header ---------- */
 
 .brand-photo {
