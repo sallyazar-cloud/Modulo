@@ -322,6 +322,7 @@
 
   const gradeOptions = Object.keys(grades);
   const curriculum = window.MODULO_GRADE_CURRICULUM;
+  const grade9Pathway = window.MODULO_GRADE9_PATHWAY;
   const params = new URLSearchParams(window.location.search);
   const gradeTitle = document.querySelector("#grade-title");
   const subjectSummary = document.querySelector("#subject-summary");
@@ -346,6 +347,7 @@
   let complete = false;
   let practicedLesson = false;
   let listeningUtterance = null;
+  let activeActivity = null;
 
   function cancelListeningAudio() {
     if (!("speechSynthesis" in window)) return;
@@ -402,7 +404,7 @@
   });
 
   function disableInputs(disabled) {
-    content.querySelectorAll("select, textarea, button").forEach(input => {
+    content.querySelectorAll("select, textarea, button, input").forEach(input => {
       input.disabled = disabled;
     });
     checkButton.disabled = disabled;
@@ -414,8 +416,43 @@
     const item = grades[currentGrade][currentSubject];
     const gradeCurriculum = curriculum[currentGrade];
     const period = gradeCurriculum && gradeCurriculum.periods[currentPeriod];
+    const grade9Unit = currentGrade === "Grade 9" && grade9Pathway.periods[currentPeriod];
+    const grade9Activity = grade9Unit && grade9Unit[currentSubject][level.index];
     let lesson = period && period.skills[currentSubject];
-    if (period && currentSubject === "vocabulary") {
+    if (grade9Activity) {
+      lesson = {
+        vocabulary: [
+          "Interpret and use period vocabulary, then apply accurate spelling in a meaningful context.",
+          "Select a word that fits the evidence and identify its correct spelling.",
+          "Connect the vocabulary and spelling choices to the period project."
+        ],
+        grammar: [
+          `Use ${period.focus.toLowerCase()} to infer which grammar structure best expresses a precise meaning.`,
+          "Choose a form that fits the context, time relationship, or speaker's degree of certainty.",
+          "Explain the grammar clue that supports the selected answer."
+        ],
+        reading: [
+          "Interpret an original, level-adapted text and infer meaning from more than one clue.",
+          "Select an inference supported by evidence in the text, not by an unsupported assumption.",
+          "Use the quoted textual evidence to justify the reading response."
+        ],
+        listening: [
+          "Listen to an original spoken exchange or report and infer the speaker's meaning.",
+          "Use spoken details and contrasts to support an inference.",
+          "Listen, answer the question, then reveal the transcript to check your reasoning."
+        ],
+        speaking: [
+          "Present and discuss the period theme, supporting a viewpoint with details.",
+          "Organize a short contribution, respond to a partner, and check that your message is clear.",
+          "Rehearse the discussion task and reflect on the speaking criteria."
+        ],
+        writing: [
+          "Create a purposeful project product for an identified audience.",
+          "Develop a clear point with relevant evidence, linking language, and checked spelling.",
+          "Use the project checklist to review the draft before completing the activity."
+        ]
+      }[currentSubject];
+    } else if (period && currentSubject === "vocabulary") {
       lesson = [
         `Recognise and use key English words about ${period.focus}.`,
         "Identifies and uses familiar words connected to this period’s lesson focus.",
@@ -428,19 +465,36 @@
         period.skills.speaking[2]
       ];
     }
-    const activity = currentSubject === "reading" && item
+    let activity = currentSubject === "reading" && item
       ? item.questions[level.index]
       : (currentSubject === "vocabulary" || currentSubject === "grammar") && item
         ? item[level.index]
         : null;
+    if (grade9Activity && ["vocabulary", "grammar", "reading", "listening"].includes(currentSubject)) {
+      activity = [grade9Activity.prompt, grade9Activity.options, grade9Activity.answer];
+    }
+    activeActivity = activity;
     complete = false;
     practicedLesson = false;
-    timer.reset(level.seconds);
+    const activitySeconds = grade9Activity && currentSubject === "writing"
+      ? [300, 480, 600][level.index]
+      : grade9Activity && currentSubject === "speaking"
+        ? [120, 180, 240][level.index]
+        : grade9Activity && currentSubject === "listening"
+          ? [120, 180, 240][level.index]
+          : level.seconds;
+    timer.reset(activitySeconds);
     feedback.className = "feedback";
     feedback.textContent = "";
     retryButton.hidden = true;
     checkButton.disabled = false;
-    checkButton.textContent = currentSubject === "listening" || currentSubject === "speaking" ? "Finish lesson" : "Check answer";
+    checkButton.textContent = currentGrade === "Grade 9" && currentSubject === "writing"
+      ? "Review project draft"
+      : currentGrade === "Grade 9" && currentSubject === "speaking"
+        ? "Finish speaking reflection"
+        : currentGrade === "Grade 9" && currentSubject === "listening"
+          ? "Check listening answer"
+          : currentSubject === "listening" || currentSubject === "speaking" ? "Finish lesson" : "Check answer";
     activityLevel.textContent = level.label;
     activityTitle.textContent = {
       vocabulary: "Vocabulary challenge",
@@ -451,14 +505,16 @@
       speaking: "Speaking lesson"
     }[currentSubject];
     instructions.textContent = currentSubject === "listening"
-      ? "Listen to the spoken lesson task, then mark your practice complete."
+      ? currentGrade === "Grade 9" ? "Listen to the short report, infer the speaker's meaning, then answer." : "Listen to the spoken lesson task, then mark your practice complete."
       : currentSubject === "speaking"
         ? "Say the lesson task aloud, then mark your speaking practice complete."
         : currentSubject === "reading"
       ? "Read the passage, then answer the question."
       : currentSubject === "writing"
-        ? "Write your response in the space below. There is no single right answer."
-        : "Choose the best answer, then check your work.";
+          ? currentGrade === "Grade 9"
+            ? "Create a draft for the period project, meet the suggested word target, and review each success criterion."
+            : "Write your response in the space below. There is no single right answer."
+          : "Choose the best answer, then check your work.";
     content.replaceChildren();
 
     if (period) {
@@ -469,6 +525,12 @@
       const focus = document.createElement("p");
       focus.textContent = `Lesson focus: ${period.focus}.`;
       brief.append(heading, focus);
+      if (grade9Unit) {
+        const pathway = document.createElement("p");
+        pathway.className = "period-pathway";
+        pathway.textContent = `Year pathway: ${grade9Unit.pathway}`;
+        brief.append(pathway);
+      }
       if (gradeCurriculum.levelDescription) {
         const benchmark = document.createElement("p");
         benchmark.className = "curriculum-benchmark";
@@ -538,6 +600,98 @@
       content.append(brief);
     }
 
+    if (grade9Activity && currentSubject === "listening") {
+      const task = document.createElement("p");
+      task.className = "question";
+      task.textContent = `${grade9Activity.title}: Listen for the detail that best supports an inference.`;
+      const playButton = document.createElement("button");
+      playButton.type = "button";
+      playButton.className = "skill-action";
+      playButton.textContent = "Play listening passage";
+      const transcript = document.createElement("details");
+      transcript.className = "listening-transcript";
+      transcript.hidden = true;
+      const transcriptSummary = document.createElement("summary");
+      transcriptSummary.textContent = "Reveal transcript";
+      const transcriptText = document.createElement("p");
+      transcriptText.textContent = grade9Activity.script;
+      transcript.append(transcriptSummary, transcriptText);
+      playButton.addEventListener("click", () => {
+        timer.start();
+        if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+          transcript.hidden = false;
+          transcript.open = true;
+          practicedLesson = true;
+          feedback.className = "feedback incorrect";
+          feedback.textContent = "Audio playback is unavailable. Read the transcript aloud once, then answer the listening question.";
+          return;
+        }
+        cancelListeningAudio();
+        const utterance = new SpeechSynthesisUtterance(grade9Activity.script);
+        utterance.lang = "en-US";
+        utterance.rate = currentLevel === "hard" ? 0.95 : currentLevel === "medium" ? 0.9 : 0.85;
+        utterance.onend = () => {
+          if (listeningUtterance !== utterance) return;
+          listeningUtterance = null;
+          practicedLesson = true;
+          transcript.hidden = false;
+          feedback.className = "feedback";
+          feedback.textContent = "Listening complete. Answer the inference question, then reveal the transcript to check.";
+        };
+        utterance.onerror = event => {
+          if (listeningUtterance !== utterance) return;
+          listeningUtterance = null;
+          practicedLesson = true;
+          transcript.hidden = false;
+          feedback.className = "feedback incorrect";
+          feedback.textContent = `Audio playback failed: ${event.error}. You can read the transcript aloud instead.`;
+        };
+        listeningUtterance = utterance;
+        window.speechSynthesis.speak(utterance);
+      });
+      content.append(task, playButton);
+      content.append(renderAnswerSelect(activity[0], activity[1], "Listening inference"));
+      content.append(transcript);
+      return;
+    }
+
+    if (grade9Activity && currentSubject === "speaking") {
+      const task = document.createElement("p");
+      task.className = "question";
+      task.textContent = grade9Activity.prompt;
+      const steps = document.createElement("ol");
+      steps.className = "activity-scaffold";
+      grade9Activity.steps.forEach(step => {
+        const entry = document.createElement("li");
+        entry.textContent = step;
+        steps.append(entry);
+      });
+      const question = document.createElement("p");
+      question.className = "speaking-follow-up";
+      question.textContent = `Partner follow-up: ${grade9Activity.peerQuestion}`;
+      const reflection = document.createElement("div");
+      reflection.className = "speaking-reflection";
+      ["I supported my point with a relevant detail.", "I responded to the partner question."].forEach(statement => {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        label.append(input, document.createTextNode(statement));
+        reflection.append(label);
+      });
+      const practiceButton = document.createElement("button");
+      practiceButton.type = "button";
+      practiceButton.className = "skill-action";
+      practiceButton.textContent = "I rehearsed the speaking task";
+      practiceButton.addEventListener("click", () => {
+        timer.start();
+        practicedLesson = true;
+        feedback.className = "feedback";
+        feedback.textContent = "Rehearsal noted. Use the partner question to continue the exchange, then finish the reflection.";
+      });
+      content.append(task, steps, question, reflection, practiceButton);
+      return;
+    }
+
     if (currentSubject === "listening" || currentSubject === "speaking") {
       const task = document.createElement("p");
       task.className = "question";
@@ -592,14 +746,59 @@
       return;
     }
 
-    if (currentSubject === "reading" && item) {
+    if (currentSubject === "reading" && (item || grade9Activity)) {
       const passage = document.createElement("p");
       passage.className = "passage";
-      passage.textContent = item.passage;
+      passage.textContent = grade9Activity ? `${grade9Activity.title}. ${grade9Activity.text}` : item.passage;
       content.append(passage);
     }
 
     if (currentSubject === "writing") {
+      if (grade9Activity) {
+        const projectTitle = document.createElement("h3");
+        projectTitle.className = "project-title";
+        projectTitle.textContent = `Project: ${grade9Activity.project}`;
+        const prompt = document.createElement("p");
+        prompt.className = "question";
+        prompt.textContent = grade9Activity.prompt;
+        const scaffold = document.createElement("ul");
+        scaffold.className = "activity-scaffold";
+        grade9Activity.scaffolds.forEach(stem => {
+          const entry = document.createElement("li");
+          entry.textContent = stem;
+          scaffold.append(entry);
+        });
+        const checklist = document.createElement("ul");
+        checklist.className = "project-checklist";
+        grade9Activity.checks.forEach(check => {
+          const entry = document.createElement("li");
+          const label = document.createElement("label");
+          const input = document.createElement("input");
+          input.type = "checkbox";
+          label.append(input, document.createTextNode(check));
+          entry.append(label);
+          checklist.append(entry);
+        });
+        const response = document.createElement("textarea");
+        response.className = "writing-response";
+        response.id = "writing-response";
+        response.setAttribute("aria-label", "Your project draft");
+        response.placeholder = `Draft your response (aim for at least ${grade9Activity.minimumWords} words).`;
+        const wordCount = document.createElement("p");
+        wordCount.className = "word-count";
+        wordCount.textContent = `0 words · suggested minimum ${grade9Activity.minimumWords}`;
+        response.addEventListener("input", () => {
+          timer.start();
+          const words = response.value.trim().split(/\s+/).filter(Boolean).length;
+          wordCount.textContent = `${words} words · suggested minimum ${grade9Activity.minimumWords}`;
+        });
+        content.append(projectTitle, prompt, scaffold, response, wordCount);
+        const checklistTitle = document.createElement("h4");
+        checklistTitle.className = "project-checklist-title";
+        checklistTitle.textContent = "Review your draft";
+        content.append(checklistTitle, checklist);
+        return;
+      }
       const prompt = document.createElement("p");
       prompt.className = "question";
       prompt.textContent = lesson ? lesson[2] : item[level.index];
@@ -622,24 +821,55 @@
       return;
     }
 
+    if (grade9Activity && currentSubject === "vocabulary") {
+      const vocabularySelect = renderAnswerSelect(activity[0], activity[1], "Vocabulary answer");
+      vocabularySelect.classList.add("vocabulary-answer");
+      const spellingPrompt = document.createElement("p");
+      spellingPrompt.className = "question";
+      spellingPrompt.textContent = `Spelling check: choose the correct spelling of “${grade9Activity.spellingWord}”.`;
+      const spellingSelect = renderAnswerSelect(
+        spellingPrompt.textContent,
+        grade9Activity.spellings,
+        "Spelling answer"
+      );
+      spellingSelect.classList.add("spelling-answer");
+      content.append(vocabularySelect, spellingSelect);
+      return;
+    }
+
+    if (grade9Activity && currentSubject === "grammar") {
+      const context = document.createElement("p");
+      context.className = "grammar-context";
+      context.textContent = grade9Activity.context;
+      content.append(context);
+    }
+
+    content.append(renderAnswerSelect(activity[0], activity[1], "Choose your answer"));
+  }
+
+  function renderAnswerSelect(question, options, label) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "answer-prompt";
     const prompt = document.createElement("p");
     prompt.className = "question";
-    prompt.textContent = activity[0];
+    prompt.textContent = question;
+    wrapper.append(prompt);
     const select = document.createElement("select");
     select.className = "answer-select";
-    select.setAttribute("aria-label", "Choose your answer");
+    select.setAttribute("aria-label", label);
     const placeholder = document.createElement("option");
     placeholder.value = "";
     placeholder.textContent = "Choose an answer";
     select.append(placeholder);
-    activity[1].forEach(answer => {
+    options.forEach(answer => {
       const option = document.createElement("option");
       option.value = answer;
       option.textContent = answer;
       select.append(option);
     });
     select.addEventListener("change", () => timer.start(), { once: true });
-    content.append(prompt, select);
+    wrapper.append(select);
+    return wrapper;
   }
 
   function activateSubject(subject) {
@@ -668,6 +898,28 @@
     timer.start();
     if (currentSubject === "writing") {
       const response = content.querySelector("textarea").value.trim();
+      if (currentGrade === "Grade 9") {
+        const words = response.split(/\s+/).filter(Boolean).length;
+        const minimumWords = grade9Pathway.periods[currentPeriod].writing[levels[currentLevel].index].minimumWords;
+        if (words < minimumWords) {
+          feedback.className = "feedback incorrect";
+          feedback.textContent = `Your draft has ${words} words. Add at least ${minimumWords} words, then review the checklist.`;
+          return;
+        }
+        const checks = [...content.querySelectorAll(".project-checklist input")];
+        if (checks.some(check => !check.checked)) {
+          feedback.className = "feedback incorrect";
+          feedback.textContent = "Review your draft and tick each checklist item before you finish.";
+          return;
+        }
+        complete = true;
+        timer.stop();
+        feedback.className = "feedback correct";
+        feedback.textContent = "Project draft reviewed. You met the suggested length and checked each success criterion.";
+        window.celebrate?.();
+        disableInputs(true);
+        return;
+      }
       if (!response) {
         feedback.className = "feedback incorrect";
         feedback.textContent = "Add a few words first, then save your writing.";
@@ -682,6 +934,39 @@
     }
 
     if (currentSubject === "listening" || currentSubject === "speaking") {
+      if (currentGrade === "Grade 9" && currentSubject === "listening") {
+        if (!practicedLesson) {
+          feedback.className = "feedback incorrect";
+          feedback.textContent = "Play the passage or use the transcript before checking your answer.";
+          return;
+        }
+        const answer = content.querySelector("select").value;
+        if (!answer) {
+          feedback.className = "feedback incorrect";
+          feedback.textContent = "Choose an answer before checking your listening.";
+          return;
+        }
+        if (answer !== activeActivity[2]) {
+          feedback.className = "feedback incorrect";
+          feedback.textContent = "Not quite. Listen again or reveal the transcript, then try another answer.";
+          return;
+        }
+        complete = true;
+        timer.stop();
+        feedback.className = "feedback correct";
+        feedback.textContent = "That's right. Your inference is supported by the listening details.";
+        window.celebrate?.();
+        disableInputs(true);
+        return;
+      }
+      if (currentGrade === "Grade 9" && currentSubject === "speaking") {
+        const checks = [...content.querySelectorAll(".speaking-reflection input")];
+        if (!practicedLesson || checks.some(check => !check.checked)) {
+          feedback.className = "feedback incorrect";
+          feedback.textContent = "Rehearse the task and complete both reflection checks before finishing.";
+          return;
+        }
+      }
       if (!practicedLesson) {
         feedback.className = "feedback incorrect";
         feedback.textContent = currentSubject === "listening"
@@ -700,26 +985,38 @@
       return;
     }
 
-    const answer = content.querySelector("select").value;
-    if (!answer) {
+    const selects = [...content.querySelectorAll("select")];
+    if (selects.some(select => !select.value)) {
       feedback.className = "feedback incorrect";
       feedback.textContent = "Choose an answer first, then check again.";
       return;
     }
-    const item = grades[currentGrade][currentSubject];
-    const activity = currentSubject === "reading"
-      ? item.questions[levels[currentLevel].index]
-      : item[levels[currentLevel].index];
-    if (answer === activity[2]) {
+    const isGrade9 = currentGrade === "Grade 9";
+    const correct = isGrade9
+      ? selects.every((select, index) => select.value === (currentSubject === "vocabulary" && index === 1
+        ? grade9Pathway.periods[currentPeriod].vocabulary[levels[currentLevel].index].spellingAnswer
+        : activeActivity[2]))
+      : selects[0].value === activeActivity[2];
+    if (correct) {
       complete = true;
       timer.stop();
       feedback.className = "feedback correct";
-      feedback.textContent = "That's right! Great work.";
+      if (isGrade9 && currentSubject === "grammar") {
+        feedback.textContent = `${grade9Pathway.periods[currentPeriod].grammar[levels[currentLevel].index].reasoning} That's right!`;
+      } else if (isGrade9 && currentSubject === "reading") {
+        feedback.textContent = `Text evidence: ${grade9Pathway.periods[currentPeriod].reading[levels[currentLevel].index].evidence}`;
+      } else if (isGrade9 && currentSubject === "vocabulary") {
+        feedback.textContent = "Both choices are correct. Great vocabulary and spelling!";
+      } else {
+        feedback.textContent = "That's right! Great work.";
+      }
       window.celebrate?.();
       disableInputs(true);
     } else {
       feedback.className = "feedback incorrect";
-      feedback.textContent = "Not quite. Try another answer.";
+      feedback.textContent = isGrade9 && currentSubject === "vocabulary"
+        ? "Not quite. Check both the word meaning and its spelling, then try again."
+        : "Not quite. Try another answer.";
     }
   });
 

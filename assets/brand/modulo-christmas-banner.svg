@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 380" role="img" aria-labelledby="title description">
+  <title id="title">Modulo Christmas</title>
+  <desc id="description">Modulo welcomes learners with a snowy Christmas scene, evergreen trees, and festive lights.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#102f2a"/>
+      <stop offset=".52" stop-color="#1b5944"/>
+      <stop offset="1" stop-color="#123a36"/>
+    </linearGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fffdf3"/>
+      <stop offset="1" stop-color="#dfeee8"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff0b5"/>
+      <stop offset="1" stop-color="#e0b84c"/>
+    </linearGradient>
+    <pattern id="stars" width="180" height="120" patternUnits="userSpaceOnUse">
+      <circle cx="18" cy="24" r="2" fill="#fffdf3" opacity=".8"/>
+      <circle cx="95" cy="54" r="1.5" fill="#fffdf3" opacity=".68"/>
+      <circle cx="151" cy="17" r="2" fill="#fffdf3" opacity=".72"/>
+      <path d="M56 83v10m-5-5h10M131 92v8m-4-4h8" stroke="#fff1bc" stroke-width="1.6" opacity=".8"/>
+    </pattern>
+    <g id="tree">
+      <path d="M0-120 58-43H34L80 12H48L96 72H-96l48-60h-34L-34-43h-24z" fill="#0c3028"/>
+      <path d="M0-101 47-42H25L67 10H38L77 62H-77l39-52h-29L-25-42h-22z" fill="#246243"/>
+      <path d="M0-101 47-42H25L67 10H38L77 62H-77l39-52h-29L-25-42h-22z" fill="none" stroke="#80ae82" stroke-width="2" opacity=".75"/>
+      <path d="M-46-38q20 13 43 2t48 2M-65 12q27 13 58 2t68 5M-76 57q30 10 69 1t82 3" fill="none" stroke="#f8f2d9" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-24" cy="-26" r="6" fill="#c74448"/>
+      <circle cx="25" cy="-15" r="6" fill="#e6bd52"/>
+      <circle cx="-39" cy="18" r="6" fill="#e6bd52"/>
+      <circle cx="34" cy="35" r="6" fill="#c74448"/>
+      <path d="M-10 72h20v36h-20z" fill="#704a34"/>
+    </g>
+  </defs>
+  <rect width="1400" height="380" fill="url(#sky)"/>
+  <rect width="1400" height="330" fill="url(#stars)"/>
+  <circle cx="700" cy="127" r="103" fill="#f3d982" opacity=".08"/>
+  <circle cx="700" cy="127" r="84" fill="#f3d982" opacity=".08"/>
+  <path d="M0 282q180-45 365 6t366-3 355 0 314-8v103H0z" fill="#dcebe3"/>
+  <path d="M0 318q205-41 408 2t400-4 348-2 244 6v60H0z" fill="url(#snow)"/>
+  <use href="#tree" transform="translate(145 216) scale(1.05)"/>
+  <use href="#tree" transform="translate(1255 216) scale(1.05)"/>
+  <use href="#tree" transform="translate(292 280) scale(.63)"/>
+  <use href="#tree" transform="translate(1108 280) scale(.63)"/>
+  <path d="M438 69q122 51 262 8t262-8" fill="none" stroke="#d7bd75" stroke-width="3" opacity=".9"/>
+  <g stroke="#d7bd75" stroke-width="2">
+    <path d="M486 87v17M574 99v17M664 101v17M754 101v17M844 99v17M932 87v17"/>
+  </g>
+  <g>
+    <circle cx="486" cy="111" r="7" fill="#e56b61"/>
+    <circle cx="574" cy="123" r="7" fill="#f4d36d"/>
+    <circle cx="664" cy="125" r="7" fill="#f6eee0"/>
+    <circle cx="754" cy="125" r="7" fill="#e56b61"/>
+    <circle cx="844" cy="123" r="7" fill="#f4d36d"/>
+    <circle cx="932" cy="111" r="7" fill="#f6eee0"/>
+  </g>
+  <text x="700" y="214" text-anchor="middle" fill="#163c30" stroke="#102c25" stroke-width="10" stroke-linejoin="round" font-family="Trebuchet MS, Arial, sans-serif" font-size="126" font-weight="800" letter-spacing="6">MODULO</text>
+  <text x="700" y="214" text-anchor="middle" fill="url(#gold)" font-family="Trebuchet MS, Arial, sans-serif" font-size="126" font-weight="800" letter-spacing="6">MODULO</text>
+  <text x="700" y="265" text-anchor="middle" fill="#fffdf3" font-family="Trebuchet MS, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="5">MERRY CHRISTMAS · LEARNING IS EXCITING</text>
+  <path d="M682 296h36" stroke="#d7bd75" stroke-width="3" stroke-linecap="round"/>
+</svg>

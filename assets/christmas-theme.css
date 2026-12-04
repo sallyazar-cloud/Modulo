@@ -1,111 +1,84 @@
 :root {
   color-scheme: light;
-  --ink: #302239;
-  --muted: #6b5b72;
-  --purple: #793f8c;
-  --purple-dark: #482153;
-  --lilac: #f2e5f6;
-  --teal: #b95021;
-  --mint: #fae8d8;
-  --yellow: #ffd36a;
-  --line: #ead8e8;
-  --good: #24734f;
+  --ink: #20352c;
+  --muted: #596c60;
+  --purple: #2b674a;
+  --purple-dark: #174433;
+  --lilac: #e8f2e8;
+  --teal: #b63a3e;
+  --mint: #e4f1e7;
+  --yellow: #f0cc69;
+  --line: #d9e5db;
+  --good: #176b48;
   --good-bg: #e8f7ec;
-  --try: #873e1d;
-  --try-bg: #fff0d7;
-  --paper: #fffdf9;
-  --shadow: 0 14px 40px rgb(58 31 66 / 11%);
+  --try: #8d2932;
+  --try-bg: #fff0ed;
+  --paper: #fffefa;
+  --shadow: 0 14px 36px rgb(22 66 46 / 10%);
 }
 
 body {
   background:
-    radial-gradient(ellipse at 8% 8%, #ffe4bd 0, transparent 25rem),
-    radial-gradient(ellipse at 96% 25%, #eadcf1 0, transparent 28rem),
-    #fffaf4;
+    radial-gradient(ellipse at 9% 12%, #f5eedb 0, transparent 26rem),
+    radial-gradient(ellipse at 94% 24%, #e1efe8 0, transparent 30rem),
+    #f7faf6;
   color: var(--ink);
 }
 
 :focus-visible {
-  outline-color: #e87525;
+  outline-color: #b63a3e;
 }
 
 ::selection {
-  background: #f7d4a4;
-  color: #3a1c45;
+  background: #dcebdc;
+  color: #173c2c;
 }
 
 .seasonal-banner {
-  --logo-h: clamp(92px, 17vw, 164px);
-  position: relative;
-  display: flex;
-  min-width: 0;
-  width: 100%;
-  justify-content: center;
-  padding: clamp(16px, 3vw, 26px) 16px clamp(34px, 5vw, 52px);
-  overflow: hidden;
-  border-bottom: 5px solid #ed852d;
+  padding: clamp(8px, 1.5vw, 18px) 12px;
+  border-bottom: 5px solid #c44747;
   background:
-    url("brand/halloween-hills.svg") center bottom / max(100%, 1100px) clamp(34px, 5vw, 60px) no-repeat,
-    url("brand/halloween-sky.svg") center / cover no-repeat,
-    radial-gradient(ellipse 60% 90% at 50% 100%, rgb(150 80 170 / 45%), transparent 70%),
-    linear-gradient(180deg, #1e0f2c 0%, #33194a 55%, #4a2462 100%);
-  text-decoration: none;
+    radial-gradient(ellipse at 50% 100%, rgb(64 121 86 / 42%), transparent 68%),
+    linear-gradient(155deg, #102f2a, #1d5944 54%, #123a36);
 }
 
 .seasonal-logo {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: calc(var(--logo-h) * .07);
-  max-width: 100%;
+  width: min(1120px, 100%);
+  gap: 0;
 }
 
-/* the moon peeking out behind the pumpkin stem, as in the original art */
 .seasonal-logo::before {
-  content: "";
-  position: absolute;
-  top: calc(var(--logo-h) * -.07);
-  left: 38%;
-  width: calc(var(--logo-h) * .34);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 38% 36%, #fff6df 0, #ffe1ad 55%, #f4bd7c 100%);
-  box-shadow: 0 0 calc(var(--logo-h) * .25) calc(var(--logo-h) * .06) rgb(255 214 150 / 38%);
+  display: none;
 }
 
-.seasonal-logo img {
-  position: relative;
+.seasonal-logo img,
+.seasonal-logo-mark {
   display: block;
+  width: 100%;
   max-width: 100%;
-  width: auto;
+  height: auto;
 }
 
-.seasonal-logo-mark { height: var(--logo-h); }
-.seasonal-logo-tagline { height: calc(var(--logo-h) * .16); }
+.seasonal-logo-tagline {
+  display: none !important;
+}
 
 .topbar {
-  border-bottom: 2px solid #edc28f;
+  border-bottom: 2px solid #d8c98e;
 }
 
 .brand {
-  order: -1;
-  gap: 14px;
   color: var(--purple-dark) !important;
-  font-size: 1.5rem !important;
 }
 
 .brand-photo {
-  width: 112px !important;
-  height: 112px !important;
-  flex-basis: 112px !important;
-  border: 3px solid #f2a34f !important;
-  box-shadow: 0 0 0 3px #f8e5cb, 0 5px 16px rgb(58 31 66 / 22%) !important;
+  border-color: #e8c86d !important;
+  box-shadow: 0 0 0 3px #f4edda, 0 5px 16px rgb(22 66 46 / 18%) !important;
 }
 
 .learning-menu summary {
-  border-color: #e7c99f;
-  background: #fffaf3;
+  border-color: #d3e2d4;
+  background: #fffefa;
   color: var(--purple-dark);
 }
 
@@ -115,16 +88,16 @@ body {
 }
 
 .learning-menu summary:hover,
-.learning-menu[open] summary,
+.learning-menu[open] > summary,
 .learning-menu-grade > summary:hover,
 .learning-menu-grade[open] > summary {
-  background: #faead7;
+  background: #e8f2e8;
   color: var(--purple-dark);
 }
 
 .learning-menu-panel {
-  border-color: #e5c99e;
-  background: #fffaf4;
+  border-color: #d3e2d4;
+  background: #fffefa;
 }
 
 .learning-menu-group h2 {
@@ -133,8 +106,8 @@ body {
 
 .learning-menu-grade,
 .learning-menu-grade > summary {
-  border-color: #eee0d2;
-  background: #fffdf9;
+  border-color: #dfe9df;
+  background: #fffefa;
   color: var(--ink);
 }
 
@@ -144,7 +117,7 @@ body {
 
 .learning-menu-grade-subjects a:hover,
 .learning-menu-grade-subjects a:focus-visible {
-  background: #faead7;
+  background: #e8f2e8;
   color: var(--purple-dark);
 }
 
@@ -179,25 +152,25 @@ h1 span,
 .primary-button,
 .story-button,
 .quiz-button {
-  background: linear-gradient(135deg, #ed8b30, #c54e20);
+  background: linear-gradient(135deg, #c84b4c, #a92f3b);
   color: #fff;
-  box-shadow: 0 5px 12px rgb(190 81 29 / 22%);
+  box-shadow: 0 5px 12px rgb(147 42 48 / 20%);
 }
 
 .hero-action.primary:hover,
 .primary-button:hover,
 .story-button:hover,
 .quiz-button:hover {
-  background: #aa3f20;
+  background: #872d35;
 }
 
 .level-button[aria-pressed="true"],
 .quiz-level-button[aria-pressed="true"],
 .difficulty-button[aria-pressed="true"],
 .match-word[aria-pressed="true"] {
-  border-color: #b95021;
-  background: #faead7;
-  color: var(--purple-dark);
+  border-color: #b63a3e;
+  background: #fae9e6;
+  color: #722a31;
 }
 
 .level-button,
@@ -211,7 +184,7 @@ h1 span,
 }
 
 .category-icon {
-  background: #faead7 !important;
+  background: #e4f1e7 !important;
 }
 
 .category,
@@ -224,23 +197,23 @@ h1 span,
 .fruit-game,
 .quiz,
 .rule-card {
-  border-color: #e8d8e6;
+  border-color: #d9e5db;
   background-color: var(--paper);
   box-shadow: var(--shadow);
 }
 
 .matching-activity {
-  background: linear-gradient(130deg, #f8eadb, #fffdf9 75%);
+  background: linear-gradient(130deg, #eef5eb, #fffefa 75%);
 }
 
 .reference-card,
 .grammar-card {
-  background: linear-gradient(125deg, #f3e8f6, #fffdf9 76%);
+  background: linear-gradient(125deg, #eaf3e8, #fffefa 76%);
 }
 
 .lesson-brief {
-  border-color: #ead8e8;
-  background: linear-gradient(135deg, #f6edf8, #fff8ed);
+  border-color: #d9e5db;
+  background: linear-gradient(135deg, #eef5eb, #fff8e9);
 }
 
 .lesson-brief h3,
@@ -251,33 +224,33 @@ h1 span,
 }
 
 .competency-list {
-  border-color: #ead8e8;
+  border-color: #d9e5db;
 }
 
 .competency-list li,
 .grade-resource-grid a {
-  background: #fffaf4;
+  background: #f7faf5;
 }
 
 .grade-resource-grid a:hover,
 .skill-action:hover {
-  background: #faead7;
+  background: #e8f2e8;
 }
 
 .skill-action {
-  border-color: #e8d8e6;
+  border-color: #d9e5db;
   background: var(--lilac);
   color: var(--purple-dark);
 }
 
 .passage {
   border-left-color: var(--teal);
-  background: #fff6e9;
+  background: #f2f7ef;
 }
 
 .match-target.is-drag-over {
-  border-color: #b95021;
-  background: #faead7;
+  border-color: #2b674a;
+  background: #e8f2e8;
 }
 
 .match-target.is-matched {
@@ -316,17 +289,13 @@ h1 span,
 }
 
 footer {
-  border-top: 1px solid #edc28f;
+  border-top: 1px solid #d8c98e;
 }
 
 @media (max-width: 620px) {
-  .brand-photo {
-    width: 88px !important;
-    height: 88px !important;
-    flex-basis: 88px !important;
+  .seasonal-banner {
+    padding: 6px 6px 9px;
   }
-
-  .brand { font-size: 1.3rem !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -11,7 +11,7 @@ body {
   font-size: 1.0625rem;
 }
 
-/* ---------- banner motion ---------- */
+/* ---------- seasonal banner motion ---------- */
 
 .seasonal-logo-mark {
   animation: logo-bob 4.5s ease-in-out infinite;
@@ -20,10 +20,6 @@ body {
 
 .seasonal-banner:hover .seasonal-logo-mark {
   animation: logo-wiggle 600ms ease-in-out;
-}
-
-.seasonal-logo::before {
-  animation: moon-glow 5s ease-in-out infinite;
 }
 
 @keyframes logo-bob {
@@ -35,11 +31,6 @@ body {
   0%, 100% { transform: rotate(0); }
   25% { transform: rotate(-3deg) scale(1.03); }
   75% { transform: rotate(3deg) scale(1.03); }
-}
-
-@keyframes moon-glow {
-  0%, 100% { filter: brightness(1); }
-  50% { filter: brightness(1.12); }
 }
 
 /* ---------- header ---------- */
@@ -269,7 +260,6 @@ input[type="text"] {
 
 @media (prefers-reduced-motion: reduce) {
   .seasonal-logo-mark,
-  .seasonal-logo::before,
   .match-target.is-matched {
     animation: none !important;
   }

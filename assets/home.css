@@ -9,11 +9,11 @@
   overflow: hidden;
   margin: 12px 0 22px;
   padding: clamp(28px, 6vw, 58px);
-  border: 1px solid #714d7b;
+  border: 1px solid #38664b;
   border-radius: 28px;
-  background: linear-gradient(125deg, #482153, #593064 62%, #783f53);
-  box-shadow: 0 18px 44px rgb(58 31 66 / 18%);
-  color: #fffaf4;
+  background: linear-gradient(125deg, #173f30, #235c43 62%, #38734e);
+  box-shadow: 0 18px 44px rgb(22 66 46 / 18%);
+  color: #fffdf3;
 }
 
 .hero::after {
@@ -23,41 +23,41 @@
   right: -65px;
   width: 270px;
   height: 270px;
-  border: 1px solid rgb(255 211 106 / 35%);
+  border: 1px solid rgb(239 213 143 / 38%);
   border-radius: 50%;
-  background: radial-gradient(circle, rgb(237 133 45 / 23%), transparent 70%);
+  background: radial-gradient(circle, rgb(229 197 106 / 24%), transparent 70%);
   content: "";
 }
 
 .hero .eyebrow {
   margin-bottom: 18px;
   padding: 5px 11px;
-  border: 1px solid rgb(255 211 106 / 40%);
+  border: 1px solid rgb(239 213 143 / 44%);
   border-radius: 999px;
-  background: rgb(237 133 45 / 15%);
-  color: #ffd36a;
+  background: rgb(239 213 143 / 14%);
+  color: #f3d982;
   letter-spacing: .12em;
 }
 
 .hero h1 {
   max-width: 760px;
   margin-bottom: 14px;
-  color: #fffaf4;
+  color: #fffdf3;
   font-size: clamp(2.5rem, 7vw, 4.5rem);
 }
 
 .hero h2 {
   margin: 0 0 6px;
-  color: #fffaf4;
+  color: #fffdf3;
   font-size: clamp(1.55rem, 4vw, 2rem);
 }
 
 .hero h2 span {
-  color: #ffc56c;
+  color: #f3d982;
 }
 
 .hero > p:not(.eyebrow) {
-  color: #f4eaf3;
+  color: #e7f1e7;
 }
 
 .hero .hero-lead {
@@ -71,64 +71,64 @@
 .hero-action,
 .hero-action.primary {
   min-height: 48px;
-  border: 2px solid #f0a24b;
+  border: 2px solid #e8c86d;
   border-radius: 13px;
-  background: #ed852d;
-  box-shadow: 0 5px 14px rgb(24 13 30 / 18%);
-  color: #32183d;
+  background: #c44747;
+  box-shadow: 0 5px 14px rgb(15 44 31 / 20%);
+  color: #fffdf3;
   transition: transform 160ms ease, background-color 160ms ease;
 }
 
 .hero-action:not(.primary) {
-  border-color: rgb(255 250 244 / 55%);
-  background: rgb(255 250 244 / 9%);
+  border-color: rgb(255 253 243 / 58%);
+  background: rgb(255 253 243 / 9%);
   box-shadow: none;
-  color: #fffaf4;
+  color: #fffdf3;
 }
 
 .hero-action:hover,
 .hero-action.primary:hover {
   transform: translateY(-2px);
-  background: #ffc56c;
-  color: #32183d;
+  background: #e8c86d;
+  color: #173f30;
 }
 
 .hero-action:not(.primary):hover {
-  border-color: #ffc56c;
-  background: rgb(255 197 108 / 15%);
-  color: #fffaf4;
+  border-color: #e8c86d;
+  background: rgb(232 200 109 / 14%);
+  color: #fffdf3;
 }
 
 .about-section {
   max-width: none;
   margin: 0 0 28px;
   padding: clamp(20px, 4vw, 32px);
-  border: 1px solid #ead8e8;
-  border-top: 4px solid #ed852d;
+  border: 1px solid #d9e5db;
+  border-top: 4px solid #c44747;
   border-radius: 22px;
-  background: #fffdf9;
-  box-shadow: 0 12px 32px rgb(58 31 66 / 9%);
+  background: #fffefa;
+  box-shadow: 0 12px 32px rgb(22 66 46 / 9%);
 }
 
 .about-section h2 {
   margin-bottom: 12px;
-  color: #482153;
+  color: #174433;
 }
 
 .about-section p {
   max-width: 760px;
   margin-bottom: 13px;
-  color: #6b5b72;
+  color: #596c60;
 }
 
 .about-section p:last-child {
   margin-top: 20px;
   margin-bottom: 0;
   padding: 12px 16px;
-  border-left: 4px solid #ed852d;
+  border-left: 4px solid #c44747;
   border-radius: 0 12px 12px 0;
-  background: #fff4e5;
-  color: #482153;
+  background: #fbf3df;
+  color: #174433;
 }
 
 @media (max-width: 620px) {
@@ -165,7 +165,7 @@
 
 .play-section h2 {
   margin-bottom: 14px;
-  color: #482153;
+  color: #174433;
   font-size: clamp(1.5rem, 4vw, 2rem);
 }
 
@@ -185,23 +185,23 @@
   align-items: flex-start;
   gap: 4px;
   padding: 18px 18px 16px;
-  border: 2px solid rgb(72 33 83 / 10%);
+  border: 2px solid rgb(23 68 51 / 12%);
   border-radius: 24px;
   background: var(--tile);
-  box-shadow: 0 5px 0 rgb(72 33 83 / 12%);
-  color: #32183d;
+  box-shadow: 0 5px 0 rgb(23 68 51 / 12%);
+  color: #173f30;
   text-decoration: none;
   transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
 .play-tile:hover {
   transform: translateY(-4px) rotate(-1deg);
-  box-shadow: 0 9px 0 rgb(72 33 83 / 12%);
+  box-shadow: 0 9px 0 rgb(23 68 51 / 12%);
 }
 
 .play-tile:active {
   transform: translateY(2px);
-  box-shadow: 0 2px 0 rgb(72 33 83 / 12%);
+  box-shadow: 0 2px 0 rgb(23 68 51 / 12%);
 }
 
 .play-tile-icon {
@@ -226,14 +226,14 @@
 }
 
 .play-tile-hint {
-  color: #5c4964;
+  color: #596c60;
   font-size: .98rem;
 }
 
 .play-more {
   display: inline-block;
   margin-top: 16px;
-  color: #b95021;
+  color: #a92f3b;
   font-weight: 800;
 }
 

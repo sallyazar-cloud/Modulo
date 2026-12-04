@@ -73,6 +73,7 @@ h1 span { color: var(--purple); }
 .lesson-brief h3 { margin: 0 0 5px; color: var(--purple-dark); font-size: 1.05rem; }
 .lesson-brief > p { margin-bottom: 10px; }
 .lesson-brief .curriculum-benchmark { color: var(--muted); font-size: .92rem; font-weight: 700; }
+.period-pathway { margin: 0 0 10px; padding: 9px 11px; border-left: 3px solid var(--teal); border-radius: 8px; background: #f2fbf8; }
 .lesson-brief dl { display: grid; gap: 8px; margin: 0; }
 .lesson-brief dt { color: var(--purple-dark); font-weight: 800; }
 .lesson-brief dd { margin: 1px 0 0; color: var(--muted); }
@@ -88,6 +89,22 @@ h1 span { color: var(--purple); }
 .skill-action:hover { background: #e6dcff; }
 .passage { margin: 0 0 16px; padding: 16px; border-left: 4px solid var(--teal); border-radius: 12px; background: #f2fbf8; }
 .question { margin-bottom: 12px; font-weight: 800; }
+.grammar-context { margin: 0 0 12px; padding: 12px; border-radius: 12px; background: #fff8df; }
+.answer-prompt { margin-bottom: 12px; }
+.answer-prompt .question { margin-bottom: 8px; }
+.activity-scaffold { margin: 0 0 14px; padding: 12px 12px 12px 34px; border-radius: 12px; background: #f7f4ff; }
+.activity-scaffold li + li { margin-top: 6px; }
+.speaking-follow-up { padding: 10px 12px; border-left: 3px solid var(--purple); background: #f7f4ff; }
+.speaking-reflection { display: grid; gap: 8px; margin: 12px 0; }
+.speaking-reflection label, .project-checklist label { display: flex; align-items: flex-start; gap: 8px; }
+.project-title { margin: 0 0 8px; color: var(--purple-dark); }
+.project-checklist-title { margin: 16px 0 6px; font-size: 1rem; }
+.project-checklist { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.project-checklist li { padding: 9px 11px; border-radius: 9px; background: #f2fbf8; }
+.project-checklist input, .speaking-reflection input { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 3px; accent-color: var(--teal); }
+.word-count { margin: 6px 0 0; color: var(--muted); font-size: .9rem; font-weight: 700; }
+.listening-transcript { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #f7f4ff; }
+.listening-transcript summary { color: var(--purple-dark); cursor: pointer; font-weight: 800; }
 .answer-select, .writing-response { width: 100%; max-width: 620px; min-height: 48px; padding: 10px 12px; border: 2px solid #dcd7e9; border-radius: 11px; background: #fff; color: var(--ink); }
 .writing-response { min-height: 150px; resize: vertical; }
 .action-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px 24px 20px; border-top: 1px solid #f0edf6; background: #fcfbff; }
