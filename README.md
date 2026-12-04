@@ -18,6 +18,8 @@ The programme specifies end-of-year CEFR targets of A2 for LVB and B1 for LVA. T
 
 Each period now includes an Easy, Medium, or Hard case-study prompt adapted from the Eduscol implementation examples. The examples include encounters in fiction and art; work organization, gender roles, and teen work; internal migration, destination narratives, and Caribbean tourism; multilingualism and accent; rights advocacy, art, and community service; and Chicago, post-war opportunities, and US media influence. These are optional entry points for the activities, not required works or a fixed sequence. The activity panel links directly to the source PDF.
 
+Period 1 also adapts the supplied “Meeting Others · Troisième P1” lesson into the existing pathway: a fictional Lyon–Boston school exchange supports vocabulary and spelling, grammar in context, inference with a written evidence check, listening, speaking and mediation, and an exchange-blog project. Cultural and school-rule comparisons are framed as the experiences of the fictional students and schools, not claims about every school or person in either country.
+
 Programme references:
 
 - [Ministry of Education, English programme for collège, Annexe 3 (PDF)](https://www.education.gouv.fr/sites/default/files/annexe-3-programme-d-anglais-pour-les-classes-de-coll-ge-440358.pdf) — Grade 9 targets and competencies (pp. 25–29), cultural axes (pp. 25–27).

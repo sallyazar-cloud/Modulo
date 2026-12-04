@@ -93,6 +93,8 @@ h1 span { color: var(--purple); }
 .skill-action:hover { background: #e6dcff; }
 .passage { margin: 0 0 16px; padding: 16px; border-left: 4px solid var(--teal); border-radius: 12px; background: #f2fbf8; }
 .question { margin-bottom: 12px; font-weight: 800; }
+.evidence-prompt { display: block; margin: 0 0 14px; color: var(--purple-dark); font-weight: 800; }
+.evidence-response { display: block; min-height: 76px; margin-top: 6px; font-weight: 400; }
 .grammar-context { margin: 0 0 12px; padding: 12px; border-radius: 12px; background: #fff8df; }
 .answer-prompt { margin-bottom: 12px; }
 .answer-prompt .question { margin-bottom: 8px; }

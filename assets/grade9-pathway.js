@@ -4,95 +4,95 @@
   window.MODULO_GRADE9_PATHWAY = {
     periods: [
       {
-        pathway: "Begin with identity and listening: read a profile, infer a speaker's point of view, and build toward an intercultural welcome project.",
+        pathway: "Follow Lina and Jack through a fictional school exchange: notice first impressions, compare the two students' experiences, and build toward a respectful exchange blog.",
         implementationExamples: [
-          { title: "First encounters in stories and art", task: "Choose a short, teacher-selected scene or artwork. Identify what each person knows at first, then explain how the encounter changes a character's view or decision." },
-          { title: "Pairs and partnerships", task: "Compare two contrasting fictional partnerships, such as Romeo and Juliet and Sherlock Holmes and Dr Watson. Explain whether difference, rivalry, or shared purpose shapes each relationship." },
-          { title: "Belonging and representation", task: "Study how an artist represents someone at the edge of a group. Distinguish the person's own perspective from the group's first impression." }
+          { title: "First encounters and first impressions", task: "Read the Lina and Jack exchange. Identify what each student assumes at first and which later detail changes or qualifies that impression." },
+          { title: "Explain a school rule fairly", task: "Use the fictional public-school exchange to explain laïcité in simple English. Distinguish this school's rules from assumptions about every school in France or the United States." },
+          { title: "Belonging and shared values", task: "Find examples of freedom, equality, and mutual support in the exchange. Use a quotation or detail and explain how it helps the two students understand one another." }
         ],
         vocabulary: [
           {
-            ...choice("Which word best describes the viewpoint someone brings to an experience?", ["perspective", "schedule", "permission"], "perspective"),
-            spellingWord: "identity",
-            spellings: ["identety", "identity", "identitie"],
-            spellingAnswer: "identity"
+            ...choice("Jack wants to learn why Lina's public school has a particular rule. Which word describes his attitude?", ["curious", "certain", "uninterested"], "curious"),
+            spellingWord: "equality",
+            spellings: ["equalaty", "equality", "equallity"],
+            spellingAnswer: "equality"
           },
           {
-            ...choice("A person changes an initial opinion after learning more. Which word describes this ability?", ["openness", "distance", "routine"], "openness"),
-            spellingWord: "acquaintance",
-            spellings: ["acquaintance", "acquantance", "acquaintence"],
-            spellingAnswer: "acquaintance"
+            ...choice("Lina and Jack discover that they both love music. Which verb means “to be similar to”?", ["resemble", "evaluate", "illustrate"], "resemble"),
+            spellingWord: "neutral",
+            spellings: ["neutrel", "neutral", "neautral"],
+            spellingAnswer: "neutral"
           },
           {
-            ...choice("Which word means feeling accepted as part of a group?", ["belonging", "departure", "assumption"], "belonging"),
-            spellingWord: "misunderstanding",
-            spellings: ["misunderstading", "misunderstanding", "misunderstandding"],
-            spellingAnswer: "misunderstanding"
+            ...choice("Lina first expects Jack to be very different, then changes her view. Which word names an oversimplified belief about a group?", ["stereotype", "invitation", "comparison"], "stereotype"),
+            spellingWord: "fraternity",
+            spellings: ["fraternaty", "fraternity", "fraternety"],
+            spellingAnswer: "fraternity"
           }
         ],
         grammar: [
           {
-            context: "Mina is new to the school. She has joined the photography club. Her partner says, “The student ___ invited me to join is Mina.”",
-            ...choice("Choose the relative pronoun that identifies the person.", ["who", "where", "which"], "who"),
-            reasoning: "The missing word refers to a person and introduces information that identifies her."
+            context: "Lina tells Jack: “You ___ listen first, and then you can share your story.”",
+            ...choice("Choose the modal that gives friendly advice.", ["should", "did", "are"], "should"),
+            reasoning: "Should is used to give advice; did and are do not fit the sentence structure or meaning."
           },
           {
-            context: "Leo has spoken to several classmates this week, and he still wants to meet more people.",
-            ...choice("Which sentence best connects a past experience to his present situation?", ["Leo has met several classmates, but he is still getting to know everyone.", "Leo meets several classmates yesterday, but he still gets to know everyone.", "Leo had meet several classmates, but he is still know everyone."], "Leo has met several classmates, but he is still getting to know everyone."),
-            reasoning: "The present perfect links experience accumulated up to now with the present situation."
+            context: "Jack eats lunch in twenty minutes. Lina's class takes an hour in the canteen.",
+            ...choice("Choose the connector that contrasts these two details.", ["while", "because", "so"], "while"),
+            reasoning: "While connects contrasting routines: Jack's lunch is short, whereas Lina's class has a longer lunch."
           },
           {
-            context: "A student says, “I thought Noor was quiet because she did not talk in the first lesson. After our group task, I learned she was still finding the right moment to speak.”",
-            ...choice("Which sentence best revises the first assumption using the new evidence?", ["The classmate who had seemed quiet was waiting for a chance to join in.", "The classmate which seemed quiet is waiting yesterday to join in.", "The classmate where seemed quiet waits for a chance yesterday."], "The classmate who had seemed quiet was waiting for a chance to join in."),
-            reasoning: "The defining relative clause refers to a person; past perfect marks the earlier impression before the later discovery."
+            context: "Lina reflects: “If we ask questions with respect, we ___ understand more.”",
+            ...choice("Choose the first conditional form that describes a possible result.", ["will", "would", "did"], "will"),
+            reasoning: "The first conditional uses if + present simple followed by will + base verb for a realistic possible result."
           }
         ],
         reading: [
           {
-            title: "A place at the table",
-            text: "On her first day at a new school, Salma heard her name pronounced differently. She almost corrected everyone, but noticed that the students were trying to say it carefully. At lunch, one classmate asked her to write the pronunciation on a card. By the end of the week, the group had made a small name guide for the classroom.",
-            ...choice("What can the reader infer about the classmates?", ["They wanted to learn how to address Salma respectfully.", "They wanted Salma to choose a different name.", "They had already agreed on how every name should sound."], "They wanted to learn how to address Salma respectfully."),
-            evidence: "They ask for the pronunciation and make a guide after listening to Salma."
+            title: "Two classrooms, one conversation",
+            text: "Lina is fourteen and lives in Lyon. Her class is welcoming Jack, an exchange student from Boston. Lina worries that they will not understand one another. Her teacher suggests listening first. At the public school, Lina explains a rule about conspicuous religious symbols and says that the school aims to be neutral. Jack asks questions rather than guessing what the rule means. They discover that both enjoy music and worry about exams. Their lunches are different: Jack eats in twenty minutes, while Lina's class spends an hour in the canteen. By Friday, they make a poster about freedom, equality, and helping one another. Lina says respectful questions helped her rethink her first impression.",
+            ...choice("What is the strongest inference about how Lina's first impression changes?", ["Listening and asking questions help her notice both differences and shared interests.", "She decides that every school in the United States follows Jack's school's rules.", "She concludes that classmates must share every routine to understand one another."], "Listening and asking questions help her notice both differences and shared interests."),
+            evidence: "After listening and asking questions, Lina names shared interests and a lunch difference, then says respectful questions changed her first impression."
           },
           {
-            title: "The second question",
-            text: "During an exchange meeting, Ellis introduced himself as a keen runner. A partner asked how often he trained, then asked what he liked about running. Ellis explained that the quiet early streets mattered more to him than racing. The partner changed the interview card: instead of asking only about results, it now asked what an activity meant to each person.",
-            ...choice("Which inference is best supported by the change to the interview card?", ["A follow-up question can reveal a person's meaning, not just a label.", "Every runner values competition more than friendship.", "The group decided to remove personal questions."], "A follow-up question can reveal a person's meaning, not just a label."),
-            evidence: "Ellis's follow-up answer changes what the group thinks its interview should ask."
+            title: "A question before an assumption",
+            text: "When Jack asks why Lina's school has a rule about conspicuous religious symbols, Lina explains what she has learned about laïcité: the public school aims to remain neutral, while people have freedom of belief. Jack says his own school's rules may be different, but he does not assume that one school represents a whole country. Lina asks what his school is like. They compare their experiences and write down a question they still want to explore.",
+            ...choice("Why do Lina and Jack avoid making a broad claim about either country?", ["They compare specific school experiences and recognize that one example cannot represent every school.", "They decide that school rules never reflect cultural or historical ideas.", "They agree that one of them must be wrong about their own school."], "They compare specific school experiences and recognize that one example cannot represent every school."),
+            evidence: "Jack says his school's rules may differ, and both students compare their own experiences instead of claiming every school is the same."
           },
           {
-            title: "A profile with room to revise",
-            text: "A school display described visiting student Amara as “reserved.” The first draft used one photograph of her reading alone. A later draft included her own caption: she liked quiet reading, but also organized a weekly debate circle. The editor kept the first photograph and added the caption and a second image. “One moment is not a whole person,” she wrote in the margin.",
-            ...choice("Why does the editor keep both images and add Amara's words?", ["She is revising a one-sided impression with evidence from Amara herself.", "She wants the display to prove that quiet reading is a problem.", "She thinks a caption is less reliable than a photograph."], "She is revising a one-sided impression with evidence from Amara herself."),
-            evidence: "The caption and second image complicate the first impression rather than erase one part of Amara's identity."
+            title: "A poster with three values",
+            text: "Lina and Jack's class is preparing a welcome poster. Their first draft says that freedom means everyone can share an opinion politely, equality means people have the same rights, and fraternity means classmates help one another. Jack asks whether the poster should include a lunch detail too. Lina suggests adding it as an example of a difference, not as a rule about all French or American students. They keep the three values and add a note: “Ask people about their own experiences.”",
+            ...choice("Why does Lina want the lunch detail presented as an example rather than a rule?", ["One classroom routine is evidence about these students, not proof about every student in either country.", "The class has decided that lunch routines are more important than shared values.", "The poster must avoid mentioning any difference between Lina and Jack."], "One classroom routine is evidence about these students, not proof about every student in either country."),
+            evidence: "Lina says the lunch detail is an example rather than a rule about all students, and the poster invites readers to ask people about their own experiences."
           }
         ],
         listening: [
           {
-            title: "A new partner",
-            script: "Maya: I thought Alex did not want to work with us. Alex: I was trying to understand the instructions first. Maya: I should have asked instead of guessing. Alex: Thanks. We can compare our ideas now.",
-            ...choice("What does Maya realize?", ["She made an assumption without checking it.", "Alex refused to work with the group.", "The instructions were unnecessary."], "She made an assumption without checking it.")
+            title: "Before the exchange",
+            script: "Lina: I am a little nervous. What if Jack and I do not understand each other? Teacher: Listen first, then share your own story. Everyone has a different experience.",
+            ...choice("What advice does the teacher give Lina?", ["Listen first and then share her own experience.", "Avoid asking Jack any questions.", "Assume they will have exactly the same routines."], "Listen first and then share her own experience.")
           },
           {
-            title: "The interview card",
-            script: "Interviewer: What surprised you about the exchange? Jordan: People asked about my accent before they asked about my interests. Interviewer: How did that feel? Jordan: I was happy to explain where I grew up, but I also wanted to talk about music. We added that question to the next interview.",
-            ...choice("Why was a music question added?", ["To make the interview reflect more than one part of a person's identity.", "To stop students from talking about places.", "To find out which student had the strongest accent."], "To make the interview reflect more than one part of a person's identity.")
+            title: "Lunch routines",
+            script: "Jack: I usually have about twenty minutes for lunch at my school. Lina: Our class spends about an hour in the canteen. Jack: That is different. We both worry about exams, though. Lina: And we both love music.",
+            ...choice("Which two things do the students say they share?", ["They love music and worry about exams.", "They have the same lunch routine and school rules.", "They both live in Boston."], "They love music and worry about exams.")
           },
           {
-            title: "A correction to the introduction",
-            script: "Teacher: The first introduction calls Ren a newcomer who is still learning English. Ren has asked us to add another detail. Ren: I have been at this school for two years, and I help new students find the library. Teacher: Good. We will revise the display so it describes what Ren does, not only what Ren is learning.",
-            ...choice("What change does the teacher support?", ["Replacing a narrow label with a fuller account of Ren's experience.", "Removing Ren's own words from the display.", "Keeping only information about how long Ren has studied English."], "Replacing a narrow label with a fuller account of Ren's experience.")
+            title: "A respectful explanation",
+            script: "Jack: Why does your public school have that rule? Lina: I learned that laïcité means the school aims to be neutral. People still have freedom of belief, and the school has a rule about conspicuous religious symbols. Jack: My school's rules may be different. Thanks for explaining your school's rule instead of saying every school is the same.",
+            ...choice("What does Jack appreciate about Lina's explanation?", ["She describes the rule at her school without claiming it applies to every school.", "She says that people are not free to hold beliefs.", "She tells him that all schools in the United States follow the same rule."], "She describes the rule at her school without claiming it applies to every school.")
           }
         ],
         speaking: [
-          { title: "Introduce, then invite a response", prompt: "Introduce a partner through one interest, one strength, and one detail the partner chose to share. Do not guess or label.", steps: ["Ask your partner what detail they want included.", "Use a relative clause to add one precise detail.", "Check that the introduction sounds fair to your partner."], peerQuestion: "Which detail did you choose to share, and why?" },
-          { title: "Ask beyond the first answer", prompt: "Role-play an interview about an activity. Ask one open question and a follow-up that explores what the activity means to the speaker.", steps: ["Ask what the person enjoys doing.", "Follow up with why, how, or when.", "Paraphrase one point and invite correction."], peerQuestion: "Did the follow-up change your first impression?" },
-          { title: "Challenge a quick label", prompt: "Present two pieces of evidence about a fictional classmate and explain why one label cannot describe the whole person.", steps: ["Name the first impression as an impression, not a fact.", "Use two details from the profile.", "Explain how the evidence changes or qualifies the impression."], peerQuestion: "Which piece of evidence most changed your interpretation?" }
+          { title: "Welcome and compare", prompt: "Welcome an exchange student and share one interest you have in common. Ask what they would like to share about themselves.", steps: ["Give a friendly welcome and introduce yourself.", "Ask one open question about an interest.", "Name one shared detail without assuming you are the same."], peerQuestion: "What is one thing you would like your partner to know about you?" },
+          { title: "Compare routines and explain a school rule", prompt: "Role-play Lina and Jack comparing a school routine. Explain one specific rule at Lina's public school and ask your partner about their own school's rule.", steps: ["Use while or however to compare the lunch routines.", "Explain laïcité in simple terms without generalizing about every school.", "Check understanding: “Do you mean…?”"], peerQuestion: "What is one question you could ask before making an assumption?" },
+          { title: "Mediate and revise a first impression", prompt: "Explain Lina's description of laïcité to Jack, then present how respectful questions changed one student's first impression. Support your view with two details.", steps: ["Paraphrase Lina's explanation and distinguish her school's rule from a country-wide claim.", "Use because or if to explain how asking respectfully can help.", "Invite a response and relay your partner's main idea fairly."], peerQuestion: "Which detail supports the change in first impression, and what remains specific to this fictional school?" }
         ],
         writing: [
-          { project: "Welcome postcard", prompt: "Write a short welcome postcard that introduces a new student through details they chose to share.", scaffolds: ["I would like you to know that…", "One interest we share is…", "Would you like to…?"], checks: ["I used the person's own details.", "I included a friendly invitation.", "I checked names, capitals, and full stops."], minimumWords: 30 },
-          { project: "Two-perspective profile", prompt: "Write a profile that combines a person's own words with an observation. Make clear which details are facts and which are your interpretation.", scaffolds: ["At first, I thought…", "When I learned…, I revised that view because…", "The detail that best supports this is…"], checks: ["I included the person's perspective.", "I supported my interpretation with details.", "I used a relative clause and checked spelling."], minimumWords: 70 },
-          { project: "Intercultural encounter feature", prompt: "Write a balanced feature about a first meeting that changed someone's understanding. Use evidence from both perspectives and avoid treating one person as representative of a whole culture.", scaffolds: ["The first impression was…", "A later detail complicates this because…", "The two perspectives suggest…"], checks: ["I distinguished evidence from assumption.", "I represented both perspectives fairly.", "I used precise transitions and proofread names and key terms."], minimumWords: 110 }
+          { project: "Exchange welcome note", prompt: "Write a short welcome note for Jack. Introduce yourself, mention one interest you share, and ask a friendly question.", scaffolds: ["Welcome to our class…", "We both enjoy…", "Would you like to tell me about…?"], checks: ["I used a friendly, respectful tone.", "I included a shared interest and a question.", "I checked names, capitals, and full stops."], minimumWords: 30 },
+          { project: "Exchange blog post", prompt: "Write two or three short paragraphs for a school-exchange blog: what did Lina learn about Jack, and what do they have in common? Compare one routine and use a detail from the story.", scaffolds: ["At first, Lina thought…", "They both…, while…", "This helped Lina understand…"], checks: ["I supported my ideas with details from the story.", "I used a comparison connector and an opinion with because.", "I avoided presenting one school's routine as true of every school."], minimumWords: 70 },
+          { project: "Two perspectives, one conversation", prompt: "Write a balanced exchange feature about Lina and Jack. Explain one school difference, describe a shared interest, and show how respectful questions can revise a first impression. Explain laïcité as Lina describes the rule at her public school; do not generalize to every school.", scaffolds: ["At first, Lina wondered…", "Lina explains that…, while Jack says…", "If they ask questions with respect, they will…"], checks: ["I represented both students' views fairly.", "I used story details and a first conditional.", "I distinguished a specific school example from a claim about a whole country."], minimumWords: 110 }
         ]
       },
       {

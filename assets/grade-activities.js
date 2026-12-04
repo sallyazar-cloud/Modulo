@@ -509,7 +509,9 @@
       : currentSubject === "speaking"
         ? "Say the lesson task aloud, then mark your speaking practice complete."
         : currentSubject === "reading"
-      ? "Read the passage, then answer the question."
+        ? currentGrade === "Grade 9" && currentPeriod === 0
+          ? "Read the exchange, answer the inference question, and support your answer with a detail from the text."
+          : "Read the passage, then answer the question."
       : currentSubject === "writing"
           ? currentGrade === "Grade 9"
             ? "Create a draft for the period project, meet the suggested word target, and review each success criterion."
@@ -765,6 +767,17 @@
       passage.className = "passage";
       passage.textContent = grade9Activity ? `${grade9Activity.title}. ${grade9Activity.text}` : item.passage;
       content.append(passage);
+      if (currentGrade === "Grade 9" && currentPeriod === 0) {
+        const evidencePrompt = document.createElement("label");
+        evidencePrompt.className = "evidence-prompt";
+        evidencePrompt.textContent = "Evidence check: Which detail from the text supports your inference?";
+        const evidenceResponse = document.createElement("textarea");
+        evidenceResponse.className = "evidence-response";
+        evidenceResponse.setAttribute("aria-label", "Text evidence for your inference");
+        evidenceResponse.placeholder = "Quote or paraphrase a detail from the passage...";
+        evidencePrompt.append(evidenceResponse);
+        content.append(evidencePrompt);
+      }
     }
 
     if (currentSubject === "writing") {
@@ -1012,13 +1025,21 @@
         : activeActivity[2]))
       : selects[0].value === activeActivity[2];
     if (correct) {
+      if (isGrade9 && currentSubject === "reading" && currentPeriod === 0) {
+        const evidence = content.querySelector(".evidence-response").value.trim();
+        if (evidence.length < 8) {
+          feedback.className = "feedback incorrect";
+          feedback.textContent = "Add a short quote or paraphrase from the passage to support your inference.";
+          return;
+        }
+      }
       complete = true;
       timer.stop();
       feedback.className = "feedback correct";
       if (isGrade9 && currentSubject === "grammar") {
         feedback.textContent = `${grade9Pathway.periods[currentPeriod].grammar[levels[currentLevel].index].reasoning} That's right!`;
       } else if (isGrade9 && currentSubject === "reading") {
-        feedback.textContent = `Text evidence: ${grade9Pathway.periods[currentPeriod].reading[levels[currentLevel].index].evidence}`;
+        feedback.textContent = `Your evidence supports the inference. Compare it with this clue: ${grade9Pathway.periods[currentPeriod].reading[levels[currentLevel].index].evidence}`;
       } else if (isGrade9 && currentSubject === "vocabulary") {
         feedback.textContent = "Both choices are correct. Great vocabulary and spelling!";
       } else {
